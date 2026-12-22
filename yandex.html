@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sabahunnn xeir, Nuray ❤️</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts supporting Azerbaijani characters (ə, ı, ö, ü, ğ, ç, ş) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                        hand: ['"Caveat"', 'cursive'],
+                    },
+                    colors: {
+                        sunrise: {
+                            50: '#fff8f6',
+                            100: '#ffede7',
+                            200: '#ffd5c8',
+                            300: '#ffb49e',
+                            400: '#ff8a6b',
+                            500: '#f56547',
+                        },
+                        roseGold: '#d48c70',
+                        twilight: '#3d2c35',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom animations & glassmorphism */
+        body {
+            background: linear-gradient(135deg, #fff5f0 0%, #ffe6df 35%, #fce1e4 70%, #fff1e6 100%);
+            background-size: 300% 300%;
+            animation: sunriseGradient 14s ease infinite;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        @keyframes sunriseGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Soft glowing morning sun orb */
+        .sun-orb {
+            background: radial-gradient(circle, rgba(255,213,153,0.85) 0%, rgba(255,154,139,0.5) 45%, rgba(255,154,139,0) 75%);
+            animation: pulseGlow 6s ease-in-out infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.85; }
+            50% { transform: translate(-50%, -50%) scale(1.12); opacity: 1; }
+        }
+
+        /* Floating gentle hearts in background */
+        .floating-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatUp linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(105vh) rotate(0deg) scale(0.7);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.6;
+            }
+            85% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(-10vh) rotate(25deg) scale(1.1);
+                opacity: 0;
+            }
+        }
+
+        /* 3D Flip Card Styling */
+        .flip-card {
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.5rem;
+        }
+
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Glass card */
+        .glass {
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 12px 35px rgba(212, 140, 112, 0.14);
+        }
+
+        /* Burst Heart Animation */
+        .burst-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 100;
+            font-size: 1.8rem;
+            animation: burstFly 2.2s ease-out forwards;
+        }
+
+        @keyframes burstFly {
+            0% {
+                transform: translate(-50%, -50%) scale(0.3);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* Gentle fade-in on scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.9s ease, transform 0.9s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Heartbeat animation for button */
+        .heartbeat {
+            animation: heartbeat 2.4s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            14% { transform: scale(1.04); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.03); }
+            70% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="text-twilight antialiased min-h-screen relative selection:bg-rose-200 selection:text-twilight">
+
+    <!-- Background floating particles container -->
+    <div id="particles-container" aria-hidden="true"></div>
+
+    <!-- Main Content Wrapper -->
+    <main class="relative z-10 max-w-2xl mx-auto px-5 pt-16 pb-24 sm:pt-24 sm:pb-32">
+
+        <!-- HERO SECTION: Sabahunnn xeir -->
+        <section class="text-center relative mb-16 sm:mb-20">
+            <!-- Morning Sun Glow behind text -->
+            <div class="sun-orb absolute top-1/2 left-1/2 w-72 h-72 sm:w-96 sm:h-96 rounded-full -z-10 pointer-events-none"></div>
+            
+            <!-- Subtle Morning Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass text-xs sm:text-sm font-medium text-rose-700 mb-6 shadow-sm">
+                <span>☀️</span>
+                <span>Yeni bir günə səninlə başlamaq</span>
+            </div>
+
+            <!-- Main Requested Greeting -->
+            <h1 class="font-serif text-5xl sm:text-7xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-rose-600 via-orange-500 to-amber-500 drop-shadow-sm leading-tight pb-2">
+                Sabahunnn xeir
+            </h1>
+            
+            <p class="font-hand text-3xl sm:text-4xl text-rose-500/90 mt-2 mb-6">
+                gözəl Nurayım...
+            </p>
+
+            <p class="text-sm sm:text-base text-twilight/75 max-w-md mx-auto leading-relaxed">
+                Gözlərini açanda üzündə kiçik bir təbəssüm yaransın deyə, bu səhəri sənin üçün hazırladım.
+            </p>
+
+            <!-- Scroll indicator -->
+            <div class="mt-10 flex justify-center">
+                <a href="#letter" class="p-3 rounded-full glass text-rose-400 hover:text-rose-600 transition-colors animate-bounce" aria-label="Aşağı en">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                    </svg>
+                </a>
+            </div>
+        </section>
+
+        <!-- LOVE LETTER SECTION -->
+        <section id="letter" class="reveal mb-16 sm:mb-20">
+            <div class="glass rounded-3xl p-7 sm:p-10 relative overflow-hidden">
+                <!-- Decorative corner heart SVG -->
+                <svg class="absolute -top-4 -right-4 w-24 h-24 text-rose-200/50 -rotate-12 pointer-events-none" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-rose-300 to-amber-200 flex items-center justify-center text-lg shadow-inner">
+                        💌
+                    </div>
+                    <div>
+                        <h2 class="font-serif text-xl sm:text-2xl font-bold text-twilight">Sənə kiçik bir məktub</h2>
+                        <p class="text-xs text-rose-600/80 font-medium tracking-wide uppercase">29 Martdan bəri...</p>
+                    </div>
+                </div>
+
+                <div class="space-y-4 text-sm sm:text-base leading-relaxed text-twilight/85 font-normal">
+                    <p>
+                        Əzizim <span class="font-semibold text-rose-600">Nuray</span>,
+                    </p>
+                    <p>
+                        Bəzən insanın həyatına elə biri gəlir ki, bütün rənglər daha parlaq, bütün səhərlər daha isti olur. Mənim üçün o insan sənsən.
+                    </p>
+                    <p class="bg-rose-50/80 border-l-4 border-rose-400 pl-4 py-3 rounded-r-xl italic text-twilight">
+                        “29 martdan bəri danışdığımız hər gün mənim üçün çox dəyərlidir.”
+                    </p>
+                    <p>
+                        O gündən bəri yazdığın hər mesaj, paylaşdığın hər an, hətta ən sadə “sabahın xeyir”in belə günümü gözəlləşdirməyə bəs edir. Səninlə danışanda vaxtın necə keçdiyini hiss etmirəm; çünki sən mənim ən rahat, ən xoşbəxt yerimsən.
+                    </p>
+                    <p>
+                        Səni tanıdığım üçün, həyatımda olduğun üçün özümü çox şanslı hiss edirəm. Yaxşı ki varsan, Nuray.
+                    </p>
+                </div>
+
+                <!-- Since March 29 subtle tag -->
+                <div class="mt-7 pt-5 border-t border-rose-200/60 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-rose-700/80">
+                    <span class="font-medium">📅 Başlanğıc: 29 Mart</span>
+                    <span id="days-counter" class="px-3 py-1 rounded-full bg-white/70 font-semibold shadow-sm">
+                        Hər günü dəyərli ✨
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE FLIP CARDS SECTION -->
+        <section class="reveal mb-16 sm:mb-20">
+            <div class="text-center mb-8">
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-twilight mb-2">
+                    Səni niyə bu qədər çox sevirəm?
+                </h2>
+                <p class="text-xs sm:text-sm text-twilight/70">
+                    Hər kartın üzərinə toxun və içindəki səbəbi oxu 💗
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                
+                <!-- Card 1 -->
+                <div class="flip-card h-44 sm:h-48" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front glass flex flex-col items-center justify-center p-6 text-center hover:bg-white/80 transition-colors">
+                            <span class="text-3xl mb-2">✨</span>
+                            <h3 class="font-serif text-lg font-semibold text-twilight">1-ci Səbəb</h3>
+                            <p class="text-xs text-rose-500 mt-2 font-medium">Toxun və aç</p>
+                        </div>
+                        <div class="flip-card-back bg-gradient-to-br from-rose-400 to-orange-300 text-white flex flex-col items-center justify-center p-6 text-center shadow-lg">
+                            <p class="text-sm sm:text-base font-medium leading-relaxed">
+                                Səmimi gülüşün və ən adi günümü belə bir anda işıqlandıra bilən gözəl enerjinə görə.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="flip-card h-44 sm:h-48" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front glass flex flex-col items-center justify-center p-6 text-center hover:bg-white/80 transition-colors">
+                            <span class="text-3xl mb-2">🤍</span>
+                            <h3 class="font-serif text-lg font-semibold text-twilight">2-ci Səbəb</h3>
+                            <p class="text-xs text-rose-500 mt-2 font-medium">Toxun və aç</p>
+                        </div>
+                        <div class="flip-card-back bg-gradient-to-br from-pink-400 to-rose-400 text-white flex flex-col items-center justify-center p-6 text-center shadow-lg">
+                            <p class="text-sm sm:text-base font-medium leading-relaxed">
+                                Yanında və ya danışarkən özümü tamamilə rahat, dinlənilmiş və dəyərli hiss etdiyim üçün.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="flip-card h-44 sm:h-48" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front glass flex flex-col items-center justify-center p-6 text-center hover:bg-white/80 transition-colors">
+                            <span class="text-3xl mb-2">🌸</span>
+                            <h3 class="font-serif text-lg font-semibold text-twilight">3-cü Səbəb</h3>
+                            <p class="text-xs text-rose-500 mt-2 font-medium">Toxun və aç</p>
+                        </div>
+                        <div class="flip-card-back bg-gradient-to-br from-amber-400 to-rose-400 text-white flex flex-col items-center justify-center p-6 text-center shadow-lg">
+                            <p class="text-sm sm:text-base font-medium leading-relaxed">
+                                29 martdan bəri mənə bəxş etdiyin bütün şirin xatirələrə və heç unutmadığım söhbətlərə görə.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="flip-card h-44 sm:h-48" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front glass flex flex-col items-center justify-center p-6 text-center hover:bg-white/80 transition-colors">
+                            <span class="text-3xl mb-2">🦋</span>
+                            <h3 class="font-serif text-lg font-semibold text-twilight">4-cü Səbəb</h3>
+                            <p class="text-xs text-rose-500 mt-2 font-medium">Toxun və aç</p>
+                        </div>
+                        <div class="flip-card-back bg-gradient-to-br from-rose-500 to-pink-400 text-white flex flex-col items-center justify-center p-6 text-center shadow-lg">
+                            <p class="text-sm sm:text-base font-medium leading-relaxed">
+                                Sadəcə sən olduğun üçün, Nuray... Başqa heç bir səbəbə ehtiyac yoxdur.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SURPRISE BUTTON & CLOSING MESSAGE -->
+        <section class="reveal text-center">
+            <div class="glass rounded-3xl p-8 sm:p-10">
+                <p class="text-sm sm:text-base text-twilight/80 mb-6">
+                    Sənə son bir kiçik səhər sürprizim var...
+                </p>
+
+                <button id="surprise-btn" class="heartbeat inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-gradient-to-r from-rose-500 via-pink-500 to-orange-400 text-white font-semibold text-base sm:text-lg shadow-lg shadow-rose-300/60 hover:shadow-xl hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer">
+                    <span>Ürəyimi aç</span>
+                    <span>❤️</span>
+                </button>
+
+                <!-- Hidden Surprise Message Container -->
+                <div id="surprise-message" class="hidden mt-8 pt-6 border-t border-rose-200/70 transition-all duration-700 opacity-0 transform translate-y-4">
+                    <p class="font-serif text-2xl sm:text-3xl font-bold text-rose-600 leading-snug">
+                        Səni çox sevirəm, Nuray!
+                    </p>
+                    <p class="text-base sm:text-lg text-twilight/85 mt-2 font-medium">
+                        Günün gözəl keçsin ❤️
+                    </p>
+                    <p class="font-hand text-2xl text-rose-400 mt-4">
+                        Həmişə gülümsə... ☀️
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAHIR'S HEART SPECIAL BUTTON SECTION -->
+        <section class="reveal text-center mt-10 sm:mt-12">
+            <div class="glass rounded-3xl p-8 sm:p-10 border-2 border-rose-300/70 shadow-xl shadow-rose-200/50 relative overflow-hidden">
+                <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-gradient-to-tr from-rose-500 to-pink-400 text-white text-2xl mb-4 shadow-lg shadow-rose-300/60 heartbeat">
+                    💓
+                </div>
+                <h2 class="font-serif text-xl sm:text-2xl font-bold text-twilight mb-3">
+                    Sənə ən özəl sirrimi göstərim?
+                </h2>
+                <p class="text-xs sm:text-sm text-twilight/70 mb-6 max-w-sm mx-auto">
+                    İçində kimin adının döyündüyünü öz gözlərinlə gör...
+                </p>
+                <button id="open-heart-confirm-btn" class="heartbeat inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-gradient-to-r from-rose-600 via-red-500 to-pink-500 text-white font-semibold text-sm sm:text-base shadow-lg shadow-rose-400/50 hover:shadow-xl hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer">
+                    <span>Tahirin qəlbini görmək istəyirsən?</span>
+                    <span>💗</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- CONFIRMATION MODAL: "Tahirin qəlbini görmək istəyirsən?" -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-5 bg-black/50 backdrop-blur-sm transition-opacity duration-300">
+        <div class="glass bg-white/95 rounded-3xl p-7 sm:p-8 max-w-sm w-full text-center shadow-2xl border border-rose-200 transform transition-all duration-300 scale-95" id="confirm-modal-box">
+            <div class="text-4xl mb-3">❤️</div>
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-twilight mb-2">
+                Tahirin qəlbini görmək istəyirsən?
+            </h3>
+            <p class="text-xs sm:text-sm text-twilight/70 mb-6">
+                Hazırsansa "Hə" düyməsinə toxun...
+            </p>
+            <div class="flex items-center justify-center gap-3">
+                <button id="confirm-yes-btn" class="flex-1 py-3 px-5 rounded-full bg-gradient-to-r from-rose-500 to-red-500 text-white font-semibold text-sm sm:text-base shadow-md shadow-rose-300/60 hover:scale-105 active:scale-95 transition-all cursor-pointer">
+                    Hə ❤️
+                </button>
+                <button id="confirm-no-btn" class="flex-1 py-3 px-5 rounded-full bg-rose-50 text-rose-600 font-semibold text-sm sm:text-base border border-rose-200 hover:bg-rose-100 active:scale-95 transition-all cursor-pointer">
+                    Yox
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FULL-SCREEN BEATING "NURAY" HEART CANVAS MODAL -->
+    <div id="heart-canvas-modal" class="fixed inset-0 z-[100] hidden flex-col items-center justify-between bg-[#0d0208] overflow-hidden">
+        <!-- Subtle Top Close Button -->
+        <div class="w-full flex justify-end p-5 z-20">
+            <button id="close-heart-modal-btn" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-rose-100 text-sm font-medium backdrop-blur-md border border-rose-300/30 transition-all active:scale-95 cursor-pointer">
+                <span>←</span>
+                <span>Geri qayıt</span>
+            </button>
+        </div>
+
+        <!-- Live Beating Heart Canvas Container -->
+        <div class="relative flex-1 w-full flex items-center justify-center overflow-hidden">
+            <canvas id="nuray-heart-canvas" class="w-full h-full block"></canvas>
+        </div>
+
+        <!-- Soft Romantic Caption Underneath -->
+        <div class="w-full text-center px-5 pb-8 pt-2 z-20">
+            <p class="font-serif text-lg sm:text-2xl text-rose-200 tracking-wide drop-shadow-[0_0_12px_rgba(244,63,94,0.8)]">
+                Tahirin qəlbi yalnız Sənin adınla döyünür — <span class="font-bold text-rose-400">Nuray ❤️</span>
+            </p>
+            <p class="text-xs text-rose-300/60 mt-2">
+                Hər döyüntüdə yalnız sən varsan...
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // 1. Create gentle floating background hearts & glowing particles
+        function createFloatingParticles() {
+            const container = document.getElementById('particles-container');
+            const symbols = ['❤️', '💗', '✨', '🌸', '🤍'];
+            const count = 18;
+
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('div');
+                el.className = 'floating-particle';
+                el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.fontSize = (Math.random() * 12 + 12) + 'px';
+                el.style.animationDuration = (Math.random() * 10 + 12) + 's';
+                el.style.animationDelay = (Math.random() * 10) + 's';
+                container.appendChild(el);
+            }
+        }
+
+        // 2. Scroll reveal animation
+        function setupScrollReveal() {
+            const elements = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            elements.forEach(el => observer.observe(el));
+        }
+
+        // 3. Calculate days since March 29
+        function updateDaysCounter() {
+            const now = new Date();
+            let startYear = now.getFullYear();
+            // March is month 2 (0-indexed)
+            let march29 = new Date(startYear, 2, 29);
+            if (now < march29) {
+                march29 = new Date(startYear - 1, 2, 29);
+            }
+            const diffTime = Math.abs(now - march29);
+            const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+            const counterEl = document.getElementById('days-counter');
+            if (counterEl && diffDays > 0) {
+                counterEl.textContent = `${diffDays} gündür ki, daha gözəl ✨`;
+            }
+        }
+
+        // 4. Heart burst surprise animation
+        function triggerHeartBurst(originX, originY) {
+            const hearts = ['❤️', '💖', '💗', '💓', '🌸', '✨', '🥰'];
+            const total = 34;
+
+            for (let i = 0; i < total; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'burst-heart';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = originX + 'px';
+                heart.style.top = originY + 'px';
+
+                // Random radial direction
+                const angle = Math.random() * Math.PI * 2;
+                const distance = 90 + Math.random() * 200;
+                const tx = Math.cos(angle) * distance + 'px';
+                const ty = (Math.sin(angle) * distance - 60) + 'px';
+                const rot = (Math.random() * 90 - 45) + 'deg';
+
+                heart.style.setProperty('--tx', tx);
+                heart.style.setProperty('--ty', ty);
+                heart.style.setProperty('--rot', rot);
+
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 2200);
+            }
+        }
+
+        // 5. Surprise button click handler
+        document.getElementById('surprise-btn').addEventListener('click', function (e) {
+            const rect = this.getBoundingClientRect();
+            const originX = rect.left + rect.width / 2;
+            const originY = rect.top + rect.height / 2;
+
+            triggerHeartBurst(originX, originY);
+
+            const msg = document.getElementById('surprise-message');
+            msg.classList.remove('hidden');
+            // Trigger reflow for smooth transition
+            requestAnimationFrame(() => {
+                msg.classList.remove('opacity-0', 'translate-y-4');
+                msg.classList.add('opacity-100', 'translate-y-0');
+            });
+
+            this.innerHTML = '<span>Bir daha göndər</span><span>💖</span>';
+        });
+
+        // Initialize on load
+        window.addEventListener('DOMContentLoaded', () => {
+            createFloatingParticles();
+            setupScrollReveal();
+            updateDaysCounter();
+        });
+
+        // 6. Tahir's Heart Modal & Live Beating "Nuray" Word-Heart Canvas
+        const openHeartConfirmBtn = document.getElementById('open-heart-confirm-btn');
+        const confirmModal = document.getElementById('confirm-modal');
+        const confirmModalBox = document.getElementById('confirm-modal-box');
+        const confirmYesBtn = document.getElementById('confirm-yes-btn');
+        const confirmNoBtn = document.getElementById('confirm-no-btn');
+        const heartCanvasModal = document.getElementById('heart-canvas-modal');
+        const closeHeartModalBtn = document.getElementById('close-heart-modal-btn');
+        const canvas = document.getElementById('nuray-heart-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let heartAnimationId = null;
+        let heartParticles = [];
+        let ambientWords = [];
+
+        function showConfirmModal() {
+            confirmModal.classList.remove('hidden');
+            confirmModal.classList.add('flex');
+            requestAnimationFrame(() => {
+                confirmModalBox.classList.remove('scale-95');
+                confirmModalBox.classList.add('scale-100');
+            });
+        }
+
+        function hideConfirmModal() {
+            confirmModalBox.classList.remove('scale-100');
+            confirmModalBox.classList.add('scale-95');
+            setTimeout(() => {
+                confirmModal.classList.add('hidden');
+                confirmModal.classList.remove('flex');
+            }, 200);
+        }
+
+        function resizeHeartCanvas() {
+            const parent = canvas.parentElement;
+            if (!parent) return;
+            const dpr = window.devicePixelRatio || 1;
+            const width = parent.clientWidth;
+            const height = parent.clientHeight;
+            canvas.width = width * dpr;
+            canvas.height = height * dpr;
+            canvas.style.width = width + 'px';
+            canvas.style.height = height + 'px';
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            initHeartParticles(width, height);
+        }
+
+        // Parametric heart formula
+        function getHeartPoint(t) {
+            const x = 16 * Math.pow(Math.sin(t), 3);
+            const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+            return { x, y };
+        }
+
+        function initHeartParticles(width, height) {
+            heartParticles = [];
+            ambientWords = [];
+            const palette = ['#ff4d6d', '#ff758f', '#ff8fa3', '#ffb3c1', '#f43f5e', '#fb7185', '#fecdd3'];
+
+            // Dense outer contour of "Nuray"
+            const contourCount = width < 640 ? 90 : 120;
+            for (let i = 0; i < contourCount; i++) {
+                const t = (Math.PI * 2 * i) / contourCount;
+                const pt = getHeartPoint(t);
+                heartParticles.push({
+                    bx: pt.x,
+                    by: pt.y,
+                    layer: 1,
+                    size: width < 640 ? 9.5 : 11.5,
+                    color: palette[i % palette.length],
+                    phase: Math.random() * Math.PI * 2,
+                    alpha: 0.92
+                });
+            }
+
+            // Inner filled layers of "Nuray" so the entire heart is made of her name
+            const rings = [0.84, 0.68, 0.52, 0.36, 0.2];
+            rings.forEach((scale, rIdx) => {
+                const count = Math.max(12, Math.floor((contourCount * 0.72) * scale));
+                for (let i = 0; i < count; i++) {
+                    const t = (Math.PI * 2 * i) / count + (rIdx * 0.2);
+                    const pt = getHeartPoint(t);
+                    heartParticles.push({
+                        bx: pt.x * scale,
+                        by: pt.y * scale,
+                        layer: scale,
+                        size: (width < 640 ? 8 : 9.5) + (1 - scale) * 1.5,
+                        color: palette[(i + rIdx * 2) % palette.length],
+                        phase: Math.random() * Math.PI * 2,
+                        alpha: 0.68 + scale * 0.25
+                    });
+                }
+            });
+
+            // Center glowing core "Nuray"
+            heartParticles.push({
+                bx: 0,
+                by: 1.5,
+                layer: 0,
+                size: width < 640 ? 15 : 19,
+                color: '#fff1f2',
+                phase: 0,
+                alpha: 1,
+                isCore: true
+            });
+
+            // Soft floating ambient "Nuray" particles around the heart
+            const ambientCount = 26;
+            for (let i = 0; i < ambientCount; i++) {
+                ambientWords.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    vx: (Math.random() - 0.5) * 0.35,
+                    vy: -0.25 - Math.random() * 0.45,
+                    size: 9 + Math.random() * 5,
+                    alpha: 0.15 + Math.random() * 0.35,
+                    color: palette[Math.floor(Math.random() * palette.length)]
+                });
+            }
+        }
+
+        // Realistic rhythmic lub-dub heartbeat curve
+        function getHeartbeatScale(timeSec) {
+            const period = 1.15; // seconds per heartbeat
+            const phase = (timeSec % period) / period;
+            let beat = 0;
+            if (phase < 0.14) {
+                // First "lub" beat
+                beat = Math.sin((phase / 0.14) * Math.PI) * 0.16;
+            } else if (phase >= 0.18 && phase < 0.34) {
+                // Second "dub" beat
+                beat = Math.sin(((phase - 0.18) / 0.16) * Math.PI) * 0.11;
+            }
+            return 1 + beat;
+        }
+
+        function renderHeartFrame(timestamp) {
+            const timeSec = timestamp * 0.001;
+            const width = canvas.parentElement.clientWidth;
+            const height = canvas.parentElement.clientHeight;
+            const cx = width / 2;
+            const cy = height / 2 - 6;
+
+            // Smooth dark crimson fade background
+            ctx.fillStyle = '#0d0208';
+            ctx.fillRect(0, 0, width, height);
+
+            const beatScale = getHeartbeatScale(timeSec);
+            const baseUnit = Math.min(width, height) / 40;
+
+            // Radial heart glow behind the word heart
+            const glowRadius = baseUnit * 20 * beatScale;
+            const grad = ctx.createRadialGradient(cx, cy, baseUnit * 2, cx, cy, glowRadius);
+            grad.addColorStop(0, 'rgba(244, 63, 94, 0.30)');
+            grad.addColorStop(0.55, 'rgba(225, 29, 72, 0.10)');
+            grad.addColorStop(1, 'rgba(13, 2, 8, 0)');
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(cx, cy, glowRadius, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Draw floating ambient "Nuray" words
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ambientWords.forEach(w => {
+                w.x += w.vx;
+                w.y += w.vy;
+                if (w.y < -20) {
+                    w.y = height + 20;
+                    w.x = Math.random() * width;
+                }
+                if (w.x < -30) w.x = width + 30;
+                if (w.x > width + 30) w.x = -30;
+
+                ctx.save();
+                ctx.globalAlpha = w.alpha;
+                ctx.font = `500 ${w.size}px "Plus Jakarta Sans", sans-serif`;
+                ctx.fillStyle = w.color;
+                ctx.fillText('Nuray', w.x, w.y);
+                ctx.restore();
+            });
+
+            // Draw the beating heart made entirely out of "Nuray"
+            heartParticles.forEach(p => {
+                const twinkle = 0.8 + 0.2 * Math.sin(timeSec * 3.5 + p.phase);
+                const x = cx + p.bx * baseUnit * beatScale;
+                const y = cy + p.by * baseUnit * beatScale;
+
+                ctx.save();
+                ctx.globalAlpha = p.alpha * twinkle;
+                ctx.fillStyle = p.color;
+                ctx.font = `${p.isCore ? '700' : '600'} ${p.size * (0.94 + (beatScale - 1) * 0.7)}px "Plus Jakarta Sans", sans-serif`;
+                ctx.shadowColor = p.isCore ? '#fb7185' : '#f43f5e';
+                ctx.shadowBlur = p.isCore ? 22 : (p.layer === 1 ? 10 : 6);
+                ctx.fillText('Nuray', x, y);
+                ctx.restore();
+            });
+
+            heartAnimationId = requestAnimationFrame(renderHeartFrame);
+        }
+
+        function openHeartAnimation() {
+            hideConfirmModal();
+            heartCanvasModal.classList.remove('hidden');
+            heartCanvasModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+            resizeHeartCanvas();
+            if (heartAnimationId) cancelAnimationFrame(heartAnimationId);
+            heartAnimationId = requestAnimationFrame(renderHeartFrame);
+        }
+
+        function closeHeartAnimation() {
+            heartCanvasModal.classList.add('hidden');
+            heartCanvasModal.classList.remove('flex');
+            document.body.style.overflow = '';
+            if (heartAnimationId) {
+                cancelAnimationFrame(heartAnimationId);
+                heartAnimationId = null;
+            }
+        }
+
+        openHeartConfirmBtn.addEventListener('click', showConfirmModal);
+        confirmNoBtn.addEventListener('click', hideConfirmModal);
+        confirmYesBtn.addEventListener('click', openHeartAnimation);
+        closeHeartModalBtn.addEventListener('click', closeHeartAnimation);
+        confirmModal.addEventListener('click', (e) => {
+            if (e.target === confirmModal) hideConfirmModal();
+        });
+        window.addEventListener('resize', () => {
+            if (!heartCanvasModal.classList.contains('hidden')) {
+                resizeHeartCanvas();
+            }
+        });
+    </script>
+</body>
+</html>
